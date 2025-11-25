@@ -1,0 +1,92 @@
+# Project: E-commerce Web App for Handicraft Toys
+
+## 1. Project Overview
+
+This project is the frontend for a full-stack e-commerce web application for selling handicraft toys. The frontend is built with React. It will connect to a separate backend API built with Python (FastAPI).
+
+The application will feature:
+- User authentication (signup, login, logout).
+- Product catalog with categories and search functionality.
+- Product detail pages.
+- Shopping cart.
+- Order placement and history.
+
+## 2. Team Roles & Responsibilities (Frontend Team)
+
+- **Focus:** User interface (UI) and user experience (UX) development.
+- **Tech Stack:** React, HTML, CSS, JavaScript.
+- **Responsibilities:**
+    - Build reusable UI components for the application.
+    - Develop the user-facing pages (e.g., Home, Product, Cart).
+    - Manage the application's state (data and user information).
+    - Connect the frontend to the backend API to fetch and send data.
+    - Ensure the application is responsive (works on different screen sizes) and user-friendly.
+    - Write tests to make sure the components work correctly.
+
+## 3. Project Structure (`/frontend/src/`)
+
+The project code is organized into several folders inside the `/src` directory. This helps keep the code clean and easy to find.
+
+- **/api**: This is where you'll put all the code related to talking to the backend. For example, a function to get a list of all products from the server.
+
+- **/assets**: This folder holds static files like images, logos, or custom fonts.
+
+- **/components**: This is for all the reusable building blocks of your application.
+  - **/common**: For very generic components that can be used anywhere, like buttons, input fields, or modals.
+  - **/layout**: For components that define the structure of the pages, like the website's Header, Footer, or a navigation sidebar.
+
+- **/contexts**: This folder holds code for global state management. For example, an `AuthContext` could store whether a user is logged in, so any component can access that information.
+
+- **/hooks**: For custom React Hooks. Hooks are reusable functions that contain logic (e.g., a `useFetch` hook to simplify getting data from the backend).
+
+- **/pages**: This is for the main components that represent a full page in the application, like the `HomePage`, `ProductDetailsPage`, or `CartPage`. These components will be built using the smaller components from the `/components` folder.
+
+- **/routes**: This folder will contain the configuration for the application's navigation, mapping URLs (like `/products` or `/cart`) to the correct page components.
+
+- **/styles**: For global CSS files, CSS variables, or theme files that affect the whole application's look and feel.
+
+- **/utils**: A place for miscellaneous helper functions that don't fit into any other category (e.g., a function to format dates or prices).
+
+## 4. Getting Started
+
+To run the frontend application on your computer, follow these steps:
+
+1. **Navigate to the `frontend` directory** in your terminal:
+   `cd frontend`
+
+2. **Install all the necessary packages** (dependencies). This command reads the `package.json` file and downloads everything the project needs to run.
+   `npm install`
+
+3. **Run the development server**. This will start the application and open it in your web browser.
+   `npm start`
+
+The application will typically be available at **http://localhost:3000**. The server will automatically reload the page whenever you make changes to the code.
+
+## 5. High-Level Task Breakdown
+
+Here is a suggested way to split the initial work among three interns:
+
+### Intern 1: Core Components & Layout
+1.  Create the common reusable components defined in the design (e.g., Button, Card, Input).
+2.  Implement the main application layout, including the Header, Footer, and main navigation bar.
+3.  Set up the basic routing for the main pages (Home, Products, Cart).
+
+### Intern 2: Product & Catalog Pages
+1.  Develop the Home Page to display featured products.
+2.  Create the Product Listing Page where users can see all products, with options to filter and sort them.
+3.  Build the Product Detail Page that shows information for a single product.
+4.  Connect these pages to the backend API to fetch product and category data.
+
+### Intern 3: Cart & User Authentication
+1.  Implement the User Signup and Login pages and their forms.
+2.  Set up an `AuthContext` to manage the user's login status across the application.
+3.  Develop the Shopping Cart page where users can see and manage items they've added.
+4.  Implement the "Add to Cart" functionality on product pages.
+5.  Connect these features to the backend API for authentication, cart management, and placing orders.
+
+## 6. Coding Conventions
+
+- **Code Style:** Use the pre-configured linter (ESLint) to maintain a consistent code style.
+- **Component Naming:** Use `PascalCase` for component files and folders (e.g., `ProductCard.js`).
+- **File Structure:** Keep each component in its own folder with its related files (e.g., `/components/Button/index.js`, `/components/Button/Button.css`).
+- **Git:** Use feature branches for your work (`git checkout -b feature/my-new-feature`). Create clear commit messages. Open Pull Requests to have your code reviewed before it's merged into the main branch.
